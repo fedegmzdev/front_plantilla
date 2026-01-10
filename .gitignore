@@ -11,6 +11,10 @@
 npm-debug.log
 yarn-error.log
 
+# Angular
+.angular/
+dist/
+
 # IDEs and editors
 .idea/
 .project
@@ -19,6 +23,9 @@ yarn-error.log
 *.launch
 .settings/
 *.sublime-workspace
+*.swp
+*.swo
+*~
 
 # Visual Studio Code
 .vscode/*
@@ -41,3 +48,16 @@ __screenshots__/
 # System files
 .DS_Store
 Thumbs.db
+# Environment
+.env
+.env.local
+
+# Logs
+*.log
+
+# Testing
+coverage/
+.nyc_output/
+
+# Build
+*.js.map
