@@ -1,4 +1,5 @@
-import { Injectable, effect, signal, computed } from '@angular/core';
+import { Injectable, effect, signal, computed, inject, PLATFORM_ID } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { Subject } from 'rxjs';
 
 export interface layoutConfig {
@@ -79,8 +80,14 @@ export class LayoutService {
   transitionComplete = signal<boolean>(false);
 
   private initialized = false;
+  private platformId = inject(PLATFORM_ID);
 
   constructor() {
+    // Inicializar el modo oscuro al cargar solo en el navegador
+    if (isPlatformBrowser(this.platformId)) {
+      this.toggleDarkMode(this._config);
+    }
+
     effect(() => {
       const config = this.layoutConfig();
       if (config) {
@@ -122,6 +129,8 @@ export class LayoutService {
   }
 
   toggleDarkMode(config?: layoutConfig): void {
+    if (!isPlatformBrowser(this.platformId)) return;
+
     const _config = config || this.layoutConfig();
     if (_config.darkTheme) {
       document.documentElement.classList.add('dark-mode');
